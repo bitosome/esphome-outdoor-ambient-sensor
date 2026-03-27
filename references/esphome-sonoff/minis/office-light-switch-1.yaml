@@ -1,0 +1,27 @@
+substitutions:
+  device_friendly_name: "Office light switch 1"
+  device_name: "office-light-switch-1"
+
+  channel_a_on_service: ""
+  channel_a_on_entity: ""
+
+  channel_a_off_service: ""
+  channel_a_off_entity: ""
+
+  channel_a_hold_service: "light.turn_off"
+  channel_a_hold_entity: "light.office_lights"
+
+  default_channel_a_mode: "Coupled"
+  default_channel_a_relay_target_mode: "Off"
+
+packages:
+  remote_package:
+    url: https://github.com/bitosome/esphome-sonoff
+    ref: main
+    files:
+      - switchman_m5_1_gang.yaml
+      - path: switchman_m5_sht4x.yaml
+        vars:
+          sht4x_temperature_offset: "0.0"
+          sht4x_humidity_offset: "0.0"
+    refresh: 0s
